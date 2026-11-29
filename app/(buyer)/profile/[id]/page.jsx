@@ -18,7 +18,7 @@ import { EditProfileModal } from "@/components/EditProfileModal";
 import SellerOnboardingModal from "@/components/SellerOnboardingModal";
 import NoUserFound from "@/components/NoUserFound";
 import Loader from "@/components/Loader";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import ConfirmPopup from "@/components/ConfirmPopup";
 import { changeOrderStatus } from "@/app/(admin)/admin/orders/orders.actions";
 import { getOrderHistory } from "../../orders/orders.actions";
@@ -31,6 +31,7 @@ import { getOrderHistory } from "../../orders/orders.actions";
 export default function ProfilePage() {
   const router = useRouter();
 
+  const queryClient = useQueryClient();
   const { id } = useParams();
   const { setUserToken, userData, userToken, isUserLoading } =
     useContext(AppContext);
@@ -50,7 +51,7 @@ export default function ProfilePage() {
   });
 
   useEffect(() => {
-    document.title = `${`${userData?.firstName} ${userData?.lastName}` || "Profile Details"} | Emporium`;
+    document.title = `${userData?.role == "seller" ? userData?.storeName : `${userData?.firstName} ${userData?.lastName}` || "Profile Details"} | Emporium`;
   }, [userData, userToken]);
 
   const { data: orderHistory, isLoading: isOrderHistoryLoading } = useQuery({
@@ -66,7 +67,7 @@ export default function ProfilePage() {
 
   const [filteredOrders, setFilteredOrders] = useState([]);
   const [filteredOrderHistory, setFilteredOrderHistory] = useState([]);
-  
+
   useEffect(() => {
     if (!userData || isUserLoading || !orderHistory || isOrderHistoryLoading)
       return;
@@ -179,7 +180,7 @@ export default function ProfilePage() {
     month: "short",
     year: "numeric",
   });
-
+  console.log(userData);
   return (
     <>
       {/* Modals */}
@@ -195,10 +196,11 @@ export default function ProfilePage() {
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
         user={user}
-        router={router}
-        onSave={() => {
-          router.refresh();
+        userId={id}
+        onSave={async () => {
+          await queryClient.invalidateQueries({ queryKey: ["profile", id] });
           setUserToken((prev) => !prev);
+          router.refresh();
         }}
       />
 
@@ -246,8 +248,9 @@ export default function ProfilePage() {
           <div className={styles.identityMain}>
             <div className={styles.nameRow}>
               <h1>
-                {user.firstName || "---"} {user.lastName || "---"}
-                {isSeller && user.storeName}
+                {isSeller
+                  ? user.storeName
+                  : `${user.firstName || "---"} ${user.lastName || "---"}`}
               </h1>
               <div className={styles.roleBadges}>
                 {isBuyer && <span className="badge badgeNeutral">Buyer</span>}

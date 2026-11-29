@@ -6,9 +6,11 @@ import { UploadButton, useUploadThing } from "@/lib/uploadthings";
 import { AppContext } from "@/store/AppContext";
 import { toast } from "sonner";
 import { editProfile } from "@/app/(buyer)/profile/[id]/profile.actions";
+import { useRouter } from "next/navigation";
 
-export function EditProfileModal({ isOpen, onClose, user, router, onSave }) {
+export function EditProfileModal({ isOpen, onClose, user, userId, onSave }) {
   const { setUserToken } = useContext(AppContext);
+  const router = useRouter();
 
   const isSeller = user.role == "seller";
 
@@ -29,7 +31,6 @@ export function EditProfileModal({ isOpen, onClose, user, router, onSave }) {
     };
   }, [isOpen, onClose]);
 
-  
   async function handleEditAccount(formData) {
     let profileImgUrl = "";
     let bannerImgUrl = "";
@@ -51,24 +52,25 @@ export function EditProfileModal({ isOpen, onClose, user, router, onSave }) {
     }
 
     // 3. Trigger Server Action with uploaded URLs and form data
-    await editProfile(profileImgUrl, bannerImgUrl, formData);
+    await editProfile(profileImgUrl, bannerImgUrl, formData, userId);
   }
 
   const handleFormAction = async (formData) => {
-    setIsPending(true)
+    setIsPending(true);
     try {
       toast.promise(handleEditAccount(formData), {
         loading: "Updating account...",
         success: async () => {
-          onClose()
+          setUserToken((prev) => !prev);
+          onClose();
           onSave();
+          router.refresh();
           return "Account updated.";
         },
         error: (err) => err?.message || "Failed to update account.",
       });
     } catch (err) {
     } finally {
-      setUserToken((prev) => !prev);
       setIsPending(false);
     }
   };

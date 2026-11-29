@@ -105,7 +105,7 @@ export const changePassword = async (formData) => {
   }
 };
 
-export const editProfile = async (profileImgUrl, bannerImgUrl, formData) => {
+export const editProfile = async (profileImgUrl, bannerImgUrl, formData, httpUserId) => {
   try {
     const {
       first_name,
@@ -121,7 +121,7 @@ export const editProfile = async (profileImgUrl, bannerImgUrl, formData) => {
     const cookieStore = await cookies();
 
     const userId = cookieStore.get("session")?.value;
-    const user = User.findById(userId).select("-password").lean();
+    const user = await User.findById(userId).select("-password").lean();
 
     const isProfileImage = profileImgUrl != "";
     const isBannerImage = bannerImgUrl != "";
@@ -139,7 +139,7 @@ export const editProfile = async (profileImgUrl, bannerImgUrl, formData) => {
       payoutMethod: payout_method,
     });
 
-    revalidatePath("/profile");
+    revalidatePath(`/profile/${httpUserId}`);
 
     // return { success: true, message: "Password updated" };
   } catch (error) {
