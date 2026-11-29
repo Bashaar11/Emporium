@@ -139,6 +139,8 @@ export const editProfile = async (profileImgUrl, bannerImgUrl, formData) => {
       payoutMethod: payout_method,
     });
 
+    revalidatePath("/profile");
+
     // return { success: true, message: "Password updated" };
   } catch (error) {
     throw new Error("Failed to update account.");

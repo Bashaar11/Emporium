@@ -66,6 +66,7 @@ export default function ProfilePage() {
 
   const [filteredOrders, setFilteredOrders] = useState([]);
   const [filteredOrderHistory, setFilteredOrderHistory] = useState([]);
+  
   useEffect(() => {
     if (!userData || isUserLoading || !orderHistory || isOrderHistoryLoading)
       return;

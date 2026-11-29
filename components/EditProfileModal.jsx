@@ -29,6 +29,7 @@ export function EditProfileModal({ isOpen, onClose, user, router, onSave }) {
     };
   }, [isOpen, onClose]);
 
+  
   async function handleEditAccount(formData) {
     let profileImgUrl = "";
     let bannerImgUrl = "";
