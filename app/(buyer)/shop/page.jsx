@@ -74,9 +74,13 @@ export default function ShopPage() {
       results = results.filter((item) => item.price <= price);
     }
     // sizes
-    if (sizes.length != 0) {
+    if (sizes.length > 0) {
       results = results.filter((item) =>
-        sizes.some((size) => item.sizes.includes(size)),
+        item.stock?.some((variant) =>
+          variant.sizes?.some(
+            (s) => sizes.includes(s.size) && (s.quantity ?? 0) > 0,
+          ),
+        ),
       );
     }
     // search
