@@ -37,36 +37,35 @@
 
 .row.sold {
   opacity: 0.6;
-  /* background-color: var(--paper-alt); */
   border-color: var(--stone);
 }
 
-/* Grayscale and dim the product image */
+/* Grayscale and dim out-of-stock item thumbnails */
 .row.sold .rowMedia img {
   filter: grayscale(80%) brightness(0.9);
 }
 
-/* Mute and strike-through the product title */
+/* Strike through and mute out-of-stock product titles */
 .row.sold .productTitle {
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   color: var(--ink-soft);
 }
 
-/* Make badges and price blend out */
 .row.sold .badge,
 .row.sold .rowPrice {
   color: var(--ink-soft);
 }
 
-/* Make status tag pop as a warning/inactive state */
 .row.sold .statusTag {
   background-color: #111;
   color: #fff;
   border-color: #111;
 }
 
+/* Positioned frame required for next/image fill */
 .rowMedia {
+  position: relative;
   width: 100px;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
@@ -285,7 +284,6 @@
   .row {
     grid-template-columns: 80px 1fr;
     gap: 16px;
-    position: relative;
   }
 
   .rowMedia {

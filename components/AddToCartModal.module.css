@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(23, 20, 16, 0.5); /* Ink with opacity */
+  background: rgba(23, 20, 16, 0.5);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -55,12 +55,19 @@
   gap: 16px;
 }
 
-.productImage {
+/* Positioned preview container required for next/image fill */
+.productImageBox {
+  position: relative;
   width: 64px;
   height: 64px;
-  object-fit: cover;
   border-radius: var(--radius, 6px);
   border: 1px solid var(--stone);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.productImage {
+  object-fit: cover;
 }
 
 .productDetails {
@@ -261,7 +268,6 @@
   opacity: 0.9;
 }
 
-/* Modal animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -282,7 +288,6 @@
   }
 }
 
-/* Responsive adjustment for mobile screen bottom-sheet feel */
 @media (max-width: 480px) {
   .backdrop {
     align-items: flex-end;

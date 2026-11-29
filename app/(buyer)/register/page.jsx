@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "../login/page.module.css";
 import { useContext, useState, useEffect } from "react";
 import { registerAction } from "./register.actions";
@@ -38,13 +39,20 @@ export default function RegisterPage() {
     }
   }
 
+  // Redirect already-signed-in users away from the registration screen
   if (userData) router.push("/");
 
   return (
     <div className={styles.wrap}>
+      {/* fill requires a positioned parent (.image) with explicit dimensions */}
       <div className={styles.image}>
-        {/* <div className="imgPlaceholder">Lookbook Image</div> */}
-        <img className={styles.lookbookImage} src="/signup.jpg" alt="Lookbook Image" />
+        <Image
+          className={styles.lookbookImage}
+          src="/signup.jpg"
+          alt="Lookbook Image"
+          fill
+          sizes="(max-width: 860px) 100vw, 50vw"
+        />
       </div>
 
       <div className={styles.formSide}>

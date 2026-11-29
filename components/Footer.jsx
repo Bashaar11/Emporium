@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -7,7 +8,13 @@ export default function Footer() {
       <div className={styles.top}>
         <div className={styles.brand}>
           <Link href="/" className={styles.logo}>
-            <img className={styles.logoImg} src="/favicon.png" alt="logo" />
+            <Image
+              src="/favicon.png"
+              alt="Emporium logo"
+              width={36}
+              height={36}
+              className={styles.logoImg}
+            />
             Emporium
           </Link>
           <p>Considered clothing for everyday wear, made to outlast the season.</p>

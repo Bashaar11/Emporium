@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import SignInRequired from "@/components/SigninRequired";
 import Loader from "@/components/Loader";
@@ -100,12 +101,18 @@ export default function CartPage() {
                   {item.status != "active" && (
                     <span className={styles.statusTag}>{item.status}</span>
                   )}
+                  {/* Positioned 4:5 container required for next/image fill */}
                   <Link
                     target="_blank"
                     href={`/product/${item.product}`}
                     className={`media ${styles.rowMedia}`}
                   >
-                    <img src={item.image} alt={item.name} />
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 560px) 80px, 100px"
+                    />
                   </Link>
 
                   <div className={styles.rowInfo}>

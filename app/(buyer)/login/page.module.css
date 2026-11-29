@@ -4,11 +4,18 @@
   grid-template-columns: 1fr 1fr;
 }
 
+/* Anchors the next/image fill element across the full left column */
+.image {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
 .image .imgPlaceholder {
   height: 100vh;
 }
 
-.lookbookImage{
+.lookbookImage {
   position: sticky;
   object-fit: cover;
   width: 100%;
@@ -101,15 +108,15 @@
   color: var(--ink-soft);
 }
 
-.inputStar{
+.inputStar {
   color: red;
 }
 
-.inputWrapper{
+.inputWrapper {
   position: relative;
 }
 
-.inputEye{
+.inputEye {
   position: absolute;
   right: 15px;
   align-self: center;
@@ -118,6 +125,7 @@
   cursor: pointer;
 }
 
+/* Collapse to a single-column form and hide the lookbook panel on smaller screens */
 @media (max-width: 860px) {
   .wrap {
     grid-template-columns: 1fr;

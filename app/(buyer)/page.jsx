@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
 import { getHomeStoreData } from "./home.actions";
 import styles from "./page.module.css";
@@ -32,7 +33,12 @@ function ProductGridSection({ title, items, isLoading, isError, emptyText }) {
               className={styles.productCard}
             >
               <div className={`media mediaZoom ${styles.productImg}`}>
-                <img src={p.image} alt={p.name} />
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  sizes="(max-width: 900px) 50vw, 25vw"
+                />
                 {p.tag && <span className={styles.tag}>{p.tag}</span>}
               </div>
               <h3>{p.name}</h3>
@@ -75,7 +81,13 @@ export default function HomePage() {
         </div>
 
         <div className={`media ${styles.heroImage}`}>
-          <img src="/hero-image.jpg" />
+          <Image
+            src="/hero-image.jpg"
+            alt="Emporium everyday clothing collection"
+            fill
+            priority
+            sizes="(max-width: 900px) 100vw, 52vw"
+          />
         </div>
       </section>
 

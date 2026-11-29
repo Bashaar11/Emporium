@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { addReview, getOrderHistory } from "./orders.actions";
@@ -10,13 +11,13 @@ import Loader from "@/components/Loader";
 import SignInRequired from "@/components/SigninRequired";
 import { toast } from "sonner";
 
-
 export default function OrdersPage() {
   useEffect(() => {
-  document.title = "Order History | Emporium";
-}, []);
+    document.title = "Order History | Emporium";
+  }, []);
 
-  const { userToken, isUserLoading, isUserError, setUserToken } = useContext(AppContext);
+  const { userToken, isUserLoading, isUserError, setUserToken } =
+    useContext(AppContext);
 
   const { data, isLoading } = useQuery({
     queryKey: ["orders", userToken],
@@ -44,27 +45,28 @@ export default function OrdersPage() {
         data.filter((item) => item.status.toLowerCase() == activeTab),
       );
     }
-
-    // setFilteredData(data.sort((a, b) => getLatestTime(b) - getLatestTime(a)));
   }, [data, activeTab]);
 
-    const reviewDescRef = useRef();
-  const [reviewStars, setReviewStars] = useState(1)
+  const reviewDescRef = useRef();
+  const [reviewStars, setReviewStars] = useState(1);
 
   const handleReviewStars = (selectedStar) => {
-    setReviewStars(selectedStar)
-  }
-  
+    setReviewStars(selectedStar);
+  };
+
   async function handleReview() {
     try {
-      toast.promise(addReview(reviewOrder.product, reviewStars, reviewDescRef.current.value), {
-        loading: "Submitting review...",
-        success: () => {
-          setUserToken((prev) => !prev);
-          return "Review submitted.";
+      toast.promise(
+        addReview(reviewOrder.product, reviewStars, reviewDescRef.current.value),
+        {
+          loading: "Submitting review...",
+          success: () => {
+            setUserToken((prev) => !prev);
+            return "Review submitted.";
+          },
+          error: "Failed to submit review.",
         },
-        error: "Failed to submit review.",
-      });
+      );
     } catch (err) {}
   }
 
@@ -76,7 +78,6 @@ export default function OrdersPage() {
     month: "short",
     year: "numeric",
   });
-
 
   return (
     <div className={`container ${styles.pageContainer}`}>
@@ -159,10 +160,13 @@ export default function OrdersPage() {
             {/* Single Line Item */}
             <div className={styles.itemsList}>
               <div className={styles.itemRow}>
+                {/* Positioned thumbnail frame required for next/image fill */}
                 <div className={styles.itemImageWrapper}>
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.name}
+                    fill
+                    sizes="56px"
                     className={styles.itemImg}
                   />
                 </div>
@@ -258,21 +262,41 @@ export default function OrdersPage() {
             <p className={styles.modalProduct}>{reviewOrder.name}</p>
 
             <div className={styles.starsRow}>
-                <span onClick={() => handleReviewStars(1)} style={{color: reviewStars >= 1 ? "#b98a4a" : "#cecece"}} className={styles.star}>
-                  ★
-                </span>
-                <span onClick={() => handleReviewStars(2)} style={{color: reviewStars >= 2 ? "#b98a4a" : "#ccc"}} className={styles.star}>
-                  ★
-                </span>
-                <span onClick={() => handleReviewStars(3)} style={{color: reviewStars >= 3 ? "#b98a4a" : "#ccc"}} className={styles.star}>
-                  ★
-                </span>
-                <span onClick={() => handleReviewStars(4)} style={{color: reviewStars >= 4 ? "#b98a4a" : "#ccc"}} className={styles.star}>
-                  ★
-                </span>
-                <span onClick={() => handleReviewStars(5)} style={{color: reviewStars >= 5 ? "#b98a4a" : "#ccc"}} className={styles.star}>
-                  ★
-                </span>
+              <span
+                onClick={() => handleReviewStars(1)}
+                style={{ color: reviewStars >= 1 ? "#b98a4a" : "#cecece" }}
+                className={styles.star}
+              >
+                ★
+              </span>
+              <span
+                onClick={() => handleReviewStars(2)}
+                style={{ color: reviewStars >= 2 ? "#b98a4a" : "#ccc" }}
+                className={styles.star}
+              >
+                ★
+              </span>
+              <span
+                onClick={() => handleReviewStars(3)}
+                style={{ color: reviewStars >= 3 ? "#b98a4a" : "#ccc" }}
+                className={styles.star}
+              >
+                ★
+              </span>
+              <span
+                onClick={() => handleReviewStars(4)}
+                style={{ color: reviewStars >= 4 ? "#b98a4a" : "#ccc" }}
+                className={styles.star}
+              >
+                ★
+              </span>
+              <span
+                onClick={() => handleReviewStars(5)}
+                style={{ color: reviewStars >= 5 ? "#b98a4a" : "#ccc" }}
+                className={styles.star}
+              >
+                ★
+              </span>
             </div>
 
             <textarea
@@ -293,7 +317,10 @@ export default function OrdersPage() {
               <button
                 type="button"
                 className={styles.submitBtn}
-                onClick={() => {setReviewOrder(null) ; handleReview()}}
+                onClick={() => {
+                  setReviewOrder(null);
+                  handleReview();
+                }}
               >
                 Submit
               </button>

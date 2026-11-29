@@ -7,6 +7,7 @@ import styles from "./page.module.css";
 import AdminSidebar from "@/components/AdminSidebar";
 import Loader from "@/components/Loader";
 import Link from "next/link";
+import Image from "next/image";
 import { changeOrderStatus, getOrders } from "./orders.actions";
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
@@ -16,8 +17,8 @@ const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
 
 export default function AdminOrdersPage() {
   useEffect(() => {
-  document.title = "Orders | Emporium Seller";
-}, []);
+    document.title = "Orders | Emporium Seller";
+  }, []);
   const { userData, isUserLoading, isUserError, setUserToken, userToken } =
     useContext(AppContext);
 
@@ -94,11 +95,11 @@ export default function AdminOrdersPage() {
       }));
     });
 
-  const getLatestTime = (item) => {
-    const rawDate = item.updatedAt ?? item.date ?? item.createdAt;
-    const parsed = rawDate ? new Date(rawDate).getTime() : 0;
-    return Number.isNaN(parsed) ? 0 : parsed;
-  };
+    const getLatestTime = (item) => {
+      const rawDate = item.updatedAt ?? item.date ?? item.createdAt;
+      const parsed = rawDate ? new Date(rawDate).getTime() : 0;
+      return Number.isNaN(parsed) ? 0 : parsed;
+    };
 
     setFilteredData((prev) =>
       prev.sort((a, b) => getLatestTime(b) - getLatestTime(a)),
@@ -135,56 +136,56 @@ export default function AdminOrdersPage() {
   };
 
   const handleSortOrders = (e) => {
-  const value = e.target.value;
+    const value = e.target.value;
 
-  const getTime = (item) => {
-    const rawDate = item.date ?? item.createdAt ?? item.updatedAt;
-    const parsed = rawDate ? new Date(rawDate).getTime() : 0;
-    return Number.isNaN(parsed) ? 0 : parsed;
+    const getTime = (item) => {
+      const rawDate = item.date ?? item.createdAt ?? item.updatedAt;
+      const parsed = rawDate ? new Date(rawDate).getTime() : 0;
+      return Number.isNaN(parsed) ? 0 : parsed;
+    };
+
+    const getLatestTime = (item) => {
+      const rawDate = item.updatedAt ?? item.date ?? item.createdAt;
+      const parsed = rawDate ? new Date(rawDate).getTime() : 0;
+      return Number.isNaN(parsed) ? 0 : parsed;
+    };
+
+    setFilteredData((prev = []) => {
+      const sorted = [...prev];
+
+      if (value === "name") {
+        return sorted.sort((a, b) =>
+          (a.productName || a.name || "").localeCompare(
+            b.productName || b.name || "",
+            undefined,
+            { sensitivity: "base" },
+          ),
+        );
+      }
+
+      if (value === "oldest") {
+        return sorted.sort((a, b) => getTime(a) - getTime(b));
+      }
+
+      if (value === "latest") {
+        return sorted.sort((a, b) => getLatestTime(b) - getLatestTime(a));
+      }
+
+      if (value === "total-asc") {
+        return sorted.sort(
+          (a, b) => (Number(a.totalPrice) || 0) - (Number(b.totalPrice) || 0),
+        );
+      }
+
+      if (value === "total-desc") {
+        return sorted.sort(
+          (a, b) => (Number(b.totalPrice) || 0) - (Number(a.totalPrice) || 0),
+        );
+      }
+
+      return prev;
+    });
   };
-
-  const getLatestTime = (item) => {
-    const rawDate = item.updatedAt ?? item.date ?? item.createdAt;
-    const parsed = rawDate ? new Date(rawDate).getTime() : 0;
-    return Number.isNaN(parsed) ? 0 : parsed;
-  };
-
-  setFilteredData((prev = []) => {
-    const sorted = [...prev];
-
-    if (value === "name") {
-      return sorted.sort((a, b) =>
-        (a.productName || a.name || "").localeCompare(
-          b.productName || b.name || "",
-          undefined,
-          { sensitivity: "base" }
-        )
-      );
-    }
-
-    if (value === "oldest") {
-      return sorted.sort((a, b) => getTime(a) - getTime(b));
-    }
-
-    if (value === "latest") {
-      return sorted.sort((a, b) => getLatestTime(b) - getLatestTime(a));
-    }
-
-    if (value === "total-asc") {
-      return sorted.sort(
-        (a, b) => (Number(a.totalPrice) || 0) - (Number(b.totalPrice) || 0)
-      );
-    }
-
-    if (value === "total-desc") {
-      return sorted.sort(
-        (a, b) => (Number(b.totalPrice) || 0) - (Number(a.totalPrice) || 0)
-      );
-    }
-
-    return prev;
-  });
-};
 
   if (isUserLoading || isLoading) return <Loader />;
   if (isUserError) return <SignInRequired />;
@@ -225,9 +226,6 @@ export default function AdminOrdersPage() {
               defaultValue=""
               onChange={(e) => handleFilterOrders(e.target.value)}
             >
-              {/* <option value="" disabled>
-                Filter Status
-              </option> */}
               <option defaultChecked value="all">
                 All Statuses
               </option>
@@ -242,9 +240,6 @@ export default function AdminOrdersPage() {
               className={styles.filterSelect}
               defaultValue=""
             >
-              {/* <option value="" disabled>
-                Sort By
-              </option> */}
               <option defaultChecked value="latest">
                 Latest
               </option>
@@ -288,11 +283,16 @@ export default function AdminOrdersPage() {
                       <tr key={orderKey}>
                         <td>
                           <div className={styles.productCell}>
-                            <img
-                              src={o.productImage || "/placeholder.jpg"}
-                              alt={o.productName}
-                              className={styles.productImg}
-                            />
+                            {/* Positioned thumbnail box required for next/image fill */}
+                            <div className={styles.productImgBox}>
+                              <Image
+                                src={o.productImage || "/placeholder.jpg"}
+                                alt={o.productName}
+                                fill
+                                sizes="38px"
+                                className={styles.productImg}
+                              />
+                            </div>
                             <span className={styles.productName}>
                               {o.productName}
                             </span>
@@ -343,10 +343,10 @@ export default function AdminOrdersPage() {
           </table>
         </div>
 
-        {/* Mobile Card View (Ensures 101% responsiveness without horizontal scrolling) */}
+        {/* Mobile Card View */}
         <div className={styles.mobileCardList}>
           {orderStatuses &&
-            filteredData?.map((o) => {
+            filteredData?.map((o, i) => {
               const orderKey = o._id || i;
               const currentStatus = orderStatuses[orderKey];
 
@@ -355,11 +355,16 @@ export default function AdminOrdersPage() {
                   <div key={orderKey} className={styles.orderCard}>
                     <div className={styles.cardHeader}>
                       <div className={styles.productCell}>
-                        <img
-                          src={o.productImage || "/placeholder.jpg"}
-                          alt={o.productName}
-                          className={styles.productImg}
-                        />
+                        {/* Positioned thumbnail box required for next/image fill */}
+                        <div className={styles.productImgBox}>
+                          <Image
+                            src={o.productImage || "/placeholder.jpg"}
+                            alt={o.productName}
+                            fill
+                            sizes="38px"
+                            className={styles.productImg}
+                          />
+                        </div>
                         <span className={styles.productName}>
                           {o.productName}
                         </span>

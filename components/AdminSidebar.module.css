@@ -14,14 +14,17 @@
 
 .logo {
   display: flex;
-  justify-content: space;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 20px;
   color: var(--paper);
 }
 
-.logoImg{
+.logoImg {
   width: 40px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .tag {

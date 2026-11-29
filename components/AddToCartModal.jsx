@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import styles from "./AddToCartModal.module.css";
 import { MdClose } from "react-icons/md";
 import { FiMinus, FiPlus, FiShoppingBag } from "react-icons/fi";
@@ -102,11 +103,16 @@ export default function AddToCartModal({
         {/* Header Preview */}
         <div className={styles.productHeader}>
           {product.image && (
-            <img
-              src={product.image}
-              alt={product.name}
-              className={styles.productImage}
-            />
+            /* Positioned preview box required for next/image fill */
+            <div className={styles.productImageBox}>
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="64px"
+                className={styles.productImage}
+              />
+            </div>
           )}
           <div className={styles.productDetails}>
             <h3 className={styles.title}>{product.name}</h3>

@@ -36,6 +36,7 @@
 .logoImg {
   width: 36px;
   height: auto;
+  flex-shrink: 0;
 }
 
 .brand p {
@@ -54,7 +55,6 @@
 .col h4 {
   margin: 0 0 4px 0;
   font-size: 13px;
-  /* font-weight: 600; */
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--paper);

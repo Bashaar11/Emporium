@@ -6,6 +6,7 @@ import { useContext, useEffect, useRef } from "react";
 import AdminSidebar from "@/components/AdminSidebar";
 import Loader from "@/components/Loader";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { changeOrderStatus, getOrderDetails } from "../orders.actions";
 import { AppContext } from "@/store/AppContext";
@@ -25,8 +26,8 @@ export default function OrderDetailsPage() {
   });
 
   useEffect(() => {
-  document.title = `${order?._id ? `Order #${order._id.slice(-6)}` : "Order Details"} | Emporium Seller`;
-}, [order?._id]);
+    document.title = `${order?._id ? `Order #${order._id.slice(-6)}` : "Order Details"} | Emporium Seller`;
+  }, [order?._id]);
 
   // Close dropdown on outside click (kept if needed for custom UI extensions)
   useEffect(() => {
@@ -66,7 +67,9 @@ export default function OrderDetailsPage() {
 
           {/* Status Dropdown */}
           <select
-            onChange={(e) => handleStatusChange(orderId, e.target.value, customerId, order)}
+            onChange={(e) =>
+              handleStatusChange(orderId, e.target.value, order?.customer, order)
+            }
             className={styles.filterSelect}
             defaultValue={order?.status}
           >
@@ -87,11 +90,16 @@ export default function OrderDetailsPage() {
           <div className={styles.card}>
             <h3>Product Information</h3>
             <div className={styles.productInfoRow}>
-              <img
-                src={order.productImage}
-                alt={order.productName}
-                className={styles.productImg}
-              />
+              {/* Positioned thumbnail container required for next/image fill */}
+              <div className={styles.productImgBox}>
+                <Image
+                  src={order.productImage}
+                  alt={order.productName}
+                  fill
+                  sizes="60px"
+                  className={styles.productImg}
+                />
+              </div>
               <div>
                 <h4 className={styles.prodName}>{order.productName}</h4>
                 <p className={styles.categoryText}>

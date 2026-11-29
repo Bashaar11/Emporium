@@ -3,6 +3,7 @@ import SignInRequired from "@/components/SigninRequired";
 import SellerOnly from "@/components/SellerOnly";
 import { AppContext } from "@/store/AppContext";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { useContext, useEffect, useRef, useState } from "react";
 import AdminSidebar from "@/components/AdminSidebar";
@@ -20,8 +21,8 @@ const statusBadge = {
 
 export default function AdminProductsPage() {
   useEffect(() => {
-  document.title = "Products | Emporium Seller";
-}, []);
+    document.title = "Products | Emporium Seller";
+  }, []);
 
   const { userData, isUserLoading, isUserError, userToken } =
     useContext(AppContext);
@@ -49,13 +50,12 @@ export default function AdminProductsPage() {
           item.name.toLowerCase().includes(searchRef.current.value) ||
           item.description.toLowerCase().includes(searchRef.current.value),
       ),
-      console.log("ok:",searchRef.current.value)
+      console.log("ok:", searchRef.current.value),
     );
   };
 
-
   const handleFilterProducts = (e) => {
-    const selectedCategory = e.target.value
+    const selectedCategory = e.target.value;
     if (selectedCategory == "all") {
       setFilteredData(products);
     } else {
@@ -67,36 +67,12 @@ export default function AdminProductsPage() {
 
   useEffect(() => {
     if (!products) return;
-    setFilteredData(products)
+    setFilteredData(products);
   }, [products]);
 
   if (isUserLoading || isLoading) return <Loader />;
   if (isUserError) return <SignInRequired />;
   if (userData?.role == "buyer") return <SellerOnly />;
-
-  // Safely fallback to sample product data structure matching schema if userData.products isn't populated yet
-  // const products = userData?.products || [
-  //   {
-  //     _id: "prod_1",
-  //     name: "Structured Wool Overcoat",
-  //     description: "Heavyweight winter coat crafted with pure wool.",
-  //     category: "Menswear",
-  //     price: 248,
-  //     totalStock: 24,
-  //     status: "active",
-  //     image: "https://picsum.photos/seed/em-coat/120/150",
-  //   },
-  //   {
-  //     _id: "prod_2",
-  //     name: "Silk Slip Dress",
-  //     description: "Elegant silk evening garment.",
-  //     category: "Womenswear",
-  //     price: 168,
-  //     totalStock: 15,
-  //     status: "active",
-  //     image: "https://picsum.photos/seed/em-dress/120/150",
-  //   },
-  // ];
 
   return (
     <div className={styles.shell}>
@@ -125,7 +101,11 @@ export default function AdminProductsPage() {
               placeholder="Search products..."
             />
           </div>
-          <select onChange={(e) => handleFilterProducts(e)} defaultValue="all" className={styles.filterSelect}>
+          <select
+            onChange={(e) => handleFilterProducts(e)}
+            defaultValue="all"
+            className={styles.filterSelect}
+          >
             <option value="all">All categories</option>
             <option value="menswear">Menswear</option>
             <option value="womenswear">Womenswear</option>
@@ -152,8 +132,15 @@ export default function AdminProductsPage() {
               {filteredData?.map((p) => (
                 <tr key={p._id}>
                   <td>
+                    {/* Positioned thumbnail container required for next/image fill */}
                     <div className={`media ${styles.thumb}`}>
-                      <img src={p.image} alt={p.name} />
+                      <Image
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        sizes="40px"
+                        className={styles.thumbImg}
+                      />
                     </div>
                   </td>
                   <td>
@@ -202,13 +189,22 @@ export default function AdminProductsPage() {
           </table>
         </div>
 
-        {/* Mobile Responsive Card List View (Guarantees zero horizontal scroll) */}
+        {/* Mobile Responsive Card List View */}
         <div className={styles.mobileCardList}>
           {filteredData?.map((p) => (
             <div key={p._id} className={styles.productCard}>
               <div className={styles.cardHeader}>
                 <div className={styles.productCell}>
-                  <img src={p.image} alt={p.name} className={styles.thumb} />
+                  {/* Positioned thumbnail container required for next/image fill */}
+                  <div className={styles.thumb}>
+                    <Image
+                      src={p.image}
+                      alt={p.name}
+                      fill
+                      sizes="40px"
+                      className={styles.thumbImg}
+                    />
+                  </div>
                   <div>
                     <h4 className={styles.productName}>{p.name}</h4>
                     <span className={styles.categoryBadge}>{p.category}</span>
@@ -272,7 +268,6 @@ export default function AdminProductsPage() {
           productName={selectedProduct?.name}
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={() => {
-            // handle backend deletion logic here
             setDeleteModalOpen(false);
           }}
         />

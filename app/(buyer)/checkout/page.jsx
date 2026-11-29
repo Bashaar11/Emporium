@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "@/store/AppContext";
@@ -15,11 +16,10 @@ import { toast } from "sonner";
 import { MdCancel } from "react-icons/md";
 import { useQuery } from "@tanstack/react-query";
 
-
 export default function CheckoutPage() {
   useEffect(() => {
-  document.title = "Checkout | Emporium";
-}, []);
+    document.title = "Checkout | Emporium";
+  }, []);
 
   const {
     checkoutItems,
@@ -30,7 +30,6 @@ export default function CheckoutPage() {
     setCheckoutItems,
     userToken,
   } = useContext(AppContext);
-
 
   const { data: savedAddresses, isLoading } = useQuery({
     queryKey: ["addresses", userToken],
@@ -65,7 +64,7 @@ export default function CheckoutPage() {
           },
     );
 
-    if(savedAddresses.length <= 0)setSelectedAddressType("new")
+    if (savedAddresses.length <= 0) setSelectedAddressType("new");
   }, [checkoutItems, savedAddresses]);
 
   const uniqueSellersCount = [...new Set(sellers)].length;
@@ -155,7 +154,7 @@ export default function CheckoutPage() {
       });
     } catch (err) {}
   }
-  
+
   return (
     <div
       style={{
@@ -202,7 +201,6 @@ export default function CheckoutPage() {
                         <input
                           type="radio"
                           name="selectedAddress"
-                          // value={addr._id}
                           checked={selectedAddressType === addr._id}
                           onChange={() => {
                             setSelectedAddressType(addr._id);
@@ -211,9 +209,6 @@ export default function CheckoutPage() {
                           }}
                         />
                         <div className={styles.addressCardDetails}>
-                          {/* <span className={styles.addressBadge}>
-                            {addr.label}
-                          </span> */}
                           <p className={styles.addressText}>
                             {addr.firstName} {addr.lastName}
                             <br />
@@ -361,49 +356,19 @@ export default function CheckoutPage() {
                   </div>
                 )}
               </section>
-
-              {/* <section className={styles.section}>
-                <h2>Payment method</h2>
-                <div className={styles.payOptions}>
-                  <label className={styles.payOption}>
-                    <input type="radio" name="pay" defaultChecked /> Credit /
-                    Debit card
-                  </label>
-                  <label className={styles.payOption}>
-                    <input type="radio" name="pay" /> PayPal
-                  </label>
-                </div>
-                <div className="row2">
-                  <div className="field">
-                    <label>Card number</label>
-                    <input type="text" placeholder="1234 5678 9012 3456" />
-                  </div>
-                  <div className="field">
-                    <label>Name on card</label>
-                    <input type="text" placeholder="Jane Doe" />
-                  </div>
-                </div>
-                <div className="row2">
-                  <div className="field">
-                    <label>Expiry date</label>
-                    <input type="text" placeholder="MM / YY" />
-                  </div>
-                  <div className="field">
-                    <label>CVC</label>
-                    <input type="text" placeholder="123" />
-                  </div>
-                </div>
-              </section> */}
             </div>
 
             <aside className={styles.summary}>
               <h3>Order summary</h3>
               {checkoutItems.map((item, i) => (
                 <div key={i} className={styles.item}>
+                  {/* Positioned frame required for next/image fill */}
                   <div className={styles.itemMedia}>
-                    <img
+                    <Image
                       src={item.image || "/placeholder.jpg"}
                       alt={item.name}
+                      fill
+                      sizes="56px"
                       className={styles.itemImg}
                     />
                   </div>

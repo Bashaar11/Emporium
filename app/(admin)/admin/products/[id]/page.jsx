@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import AdminSidebar from "@/components/AdminSidebar";
 import Loader from "@/components/Loader";
 import Link from "next/link";
+import Image from "next/image";
 import SignInRequired from "@/components/SigninRequired";
 import SellerOnly from "@/components/SellerOnly";
 import styles from "./page.module.css";
@@ -28,8 +29,8 @@ export default function ProductDetailsPage() {
   });
 
   useEffect(() => {
-  document.title = `${product?.name ? `Edit ${product.name}` : "Edit Product"} | Emporium Seller`;
-}, [product?.name]);
+    document.title = `${product?.name ? `Edit ${product.name}` : "Edit Product"} | Emporium Seller`;
+  }, [product?.name]);
 
   if (isUserLoading || isLoading) return <Loader />;
   if (isUserError || isError) return <SignInRequired />;
@@ -58,11 +59,16 @@ export default function ProductDetailsPage() {
           <div className={styles.card}>
             <h3>Overview</h3>
             <div className={styles.overviewRow}>
-              <img
-                src={product.image || "/placeholder.jpg"}
-                alt={product.name}
-                className={styles.productImg}
-              />
+              {/* Positioned thumbnail box required for next/image fill */}
+              <div className={styles.productImgBox}>
+                <Image
+                  src={product.image || "/placeholder.jpg"}
+                  alt={product.name}
+                  fill
+                  sizes="100px"
+                  className={styles.productImg}
+                />
+              </div>
               <div>
                 <p className={styles.label}>Category</p>
                 <p className={styles.value}>{product.category}</p>
@@ -118,7 +124,7 @@ export default function ProductDetailsPage() {
             </span>
           </div>
 
-          {(!product.reviews || product.reviews.length === 0) ? (
+          {!product.reviews || product.reviews.length === 0 ? (
             <p className={styles.noReviews}>No reviews for this product yet.</p>
           ) : (
             <div className={styles.reviewsList}>

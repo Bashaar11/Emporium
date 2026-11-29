@@ -1,11 +1,13 @@
-/* cover + identity */
+/* Cover and identity header */
 .cover {
   border-bottom: 1px solid var(--stone);
 }
 
 .coverMedia {
+  position: relative;
   height: 220px;
   border-radius: 0;
+  overflow: hidden;
 }
 
 .identity {
@@ -14,8 +16,6 @@
   gap: 24px;
   align-items: flex-start;
   padding-top: 20px;
-  /* no negative margin here anymore — only the avatar overlaps the cover,
-     via its own relative offset below, so siblings never get pulled into it */
 }
 
 .avatar {
@@ -25,7 +25,8 @@
   border: 4px solid var(--paper);
   flex-shrink: 0;
   position: relative;
-  top: -56px; /* pulls the avatar up over the cover without moving its siblings */
+  top: -56px;
+  overflow: hidden;
 }
 
 .nameRow {
@@ -71,71 +72,7 @@
   gap: 10px;
 }
 
-/* stat strip */
-
-.statStrip {
-  display: flex;
-  gap: 48px;
-  padding: 22px 0;
-  border-top: 1px solid var(--stone);
-  border-bottom: 1px solid var(--stone);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-size: 24px;
-}
-
-.statLabel {
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-/* tabs */
-
-.tabs {
-  display: flex;
-  gap: 28px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--stone);
-  font-size: 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.tabs a {
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.tabs a:hover {
-  color: var(--ink);
-}
-
-.tabActive {
-  font-weight: 500;
-  position: relative;
-  white-space: nowrap;
-}
-
-.tabActive::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -21px;
-  height: 2px;
-  background: var(--ink);
-}
-
-/* layout */
-
+/* Main two-column layout */
 .layout {
   display: grid;
   grid-template-columns: 1fr 320px;
@@ -179,8 +116,7 @@
   white-space: nowrap;
 }
 
-/* seller listings */
-
+/* Seller storefront listings */
 .listingGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -191,12 +127,14 @@
   position: relative;
   margin-bottom: 10px;
   aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 
 .soldTag {
   position: absolute;
   top: 8px;
   left: 8px;
+  z-index: 1;
   background: var(--ink);
   color: var(--paper);
   font-size: 11px;
@@ -215,13 +153,7 @@
   color: var(--moss-dark);
 }
 
-/* .listing span {
-  font-size: 13px;
-  color: var(--ink-soft);
-} */
-
-/* shared row lists (orders / sales) */
-
+/* Order and purchase rows */
 .rowList {
   display: flex;
   flex-direction: column;
@@ -241,9 +173,11 @@
 }
 
 .rowMedia {
+  position: relative;
   width: 46px;
   aspect-ratio: 5 / 6;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .rowInfo {
@@ -263,8 +197,7 @@
   color: var(--ink-soft);
 }
 
-/* buyer-only upsell */
-
+/* Seller upsell prompt */
 .sellPrompt {
   background: var(--paper-alt);
   border-radius: var(--radius);
@@ -283,57 +216,10 @@
   margin: 0 auto 24px;
 }
 
-/* sidebar */
-
+/* Sidebar */
 .bio {
   font-size: 14px;
   color: var(--ink-soft);
-}
-
-.verifyList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.verifyList li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.check {
-  color: var(--moss);
-  font-size: 13px;
-}
-
-.pending {
-  color: var(--ink-soft);
-}
-
-.dash {
-  color: var(--stone-dark);
-}
-
-.metricList {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  font-size: 14px;
-}
-
-.metricList li {
-  display: flex;
-  justify-content: space-between;
-}
-
-.metricList span {
-  color: var(--ink-soft);
-}
-
-.metricList strong {
-  font-weight: 500;
 }
 
 .quickLinks {
@@ -359,13 +245,12 @@
   color: var(--error) !important;
 }
 
-.changePasswordButton{
+.changePasswordButton {
   color: var(--ink-soft);
   cursor: pointer;
 }
 
-/* responsive */
-
+/* Responsive adjustments */
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -380,16 +265,11 @@
     grid-template-columns: 1fr;
     align-items: flex-start;
     gap: 16px;
-    /* no negative margin here either — same fix as desktop */
   }
   .avatar {
     width: 88px;
     height: 88px;
-    top: -44px; /* half the smaller avatar's height, same ratio as desktop */
-  }
-  .statStrip {
-    gap: 28px;
-    flex-wrap: wrap;
+    top: -44px;
   }
   .listingGrid {
     grid-template-columns: repeat(2, 1fr);

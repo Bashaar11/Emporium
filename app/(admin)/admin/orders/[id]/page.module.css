@@ -22,66 +22,8 @@
   flex-wrap: wrap;
   width: 100%;
   margin-bottom: 20px;
-  box-sizing: border-box;
-}
-
-.customDropdownContainer {
-  position: relative;
-  display: inline-block;
-  user-select: none;
-  flex-shrink: 0;
-  max-width: 100%;
-}
-
-.dropdownTrigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border: 1px solid var(--stone-dark);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  background: var(--paper);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  cursor: pointer;
-  outline: none;
-  width: 136px;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-@media (max-width: 900px) {
-  .main {
-    padding: 24px 20px;
-  }
-
-  .contentGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-}
-
-@media (max-width: 700px) {
-  .shell {
-    flex-direction: column;
-  }
-
-  .main {
-    width: 100%;
-    padding: 20px 16px;
-  }
-}
-
-.headerRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .backLink {
@@ -155,14 +97,20 @@
   min-width: 0;
 }
 
-.productImg {
+/* Positioned thumbnail container required for next/image fill */
+.productImgBox {
+  position: relative;
   width: 60px;
   height: 72px;
-  object-fit: cover;
   border-radius: 4px;
+  overflow: hidden;
   border: 1px solid var(--stone);
   background: var(--paper-alt);
   flex-shrink: 0;
+}
+
+.productImg {
+  object-fit: cover;
 }
 
 .prodName {
@@ -211,16 +159,6 @@
   overflow-wrap: anywhere;
 }
 
-.statusBadge {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 12px;
-  border-radius: var(--radius);
-  background: var(--stone);
-  color: var(--ink);
-  white-space: nowrap;
-}
-
 .itemBadges {
   display: flex;
   gap: 8px;
@@ -242,99 +180,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Custom Animated Dropdown Styles */
-.customDropdownContainer {
-  position: relative;
-  display: inline-block;
-  user-select: none;
-  flex-shrink: 0;
-}
-
-.dropdownTrigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border: 1px solid var(--stone-dark);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  background: var(--paper);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  cursor: pointer;
-  outline: none;
-  width: 136px;
-  max-width: 100%;
-  box-sizing: border-box;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.dropdownTrigger:hover {
-  border-color: var(--sand);
-}
-
-.arrow {
-  font-size: 10px;
-  flex-shrink: 0;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  color: var(--ink-soft);
-}
-
-.arrowOpen {
-  transform: rotate(180deg);
-}
-
-.dropdownMenu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  width: 100%;
-  min-width: 136px;
-  background: var(--paper);
-  border: 1px solid var(--stone);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  z-index: 50;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px) scale(0.97);
-  box-sizing: border-box;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.25s ease;
-}
-
-.menuOpen {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-}
-
-.dropdownItem {
-  padding: 10px 12px;
-  font-size: 13px;
-  color: var(--ink);
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.dropdownItem:hover {
-  background: var(--paper-alt);
-  color: var(--moss);
-}
-
-.selectedItem {
-  font-weight: 600;
-  background: var(--paper-alt);
-}
-
 .filterSelect {
   border: 1px solid var(--stone-dark);
   border-radius: var(--radius);
@@ -354,30 +199,32 @@
 }
 
 @media (max-width: 900px) {
-  /* .shell {
-    flex-direction: column;
-  }
-
   .main {
-    width: 100%;
-    padding: 24px 16px;
+    padding: 24px 20px;
   }
 
   .contentGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-  } */
+  }
 
   .card {
     padding: 18px;
   }
 }
 
-@media (max-width: 480px) {
-  /* .main {
-    padding: 20px 14px;
-  } */
+@media (max-width: 700px) {
+  .shell {
+    flex-direction: column;
+  }
 
+  .main {
+    width: 100%;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
   .productInfoRow {
     gap: 12px;
   }

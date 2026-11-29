@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Navbar.module.css";
 import { useContext } from "react";
 import { AppContext } from "@/store/AppContext";
@@ -12,7 +13,13 @@ export default function Navbar() {
     <header className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" className={styles.logo}>
-          <img className={styles.logoImg} src="/favicon.png" alt="logo" />
+          <Image
+            src="/favicon.png"
+            alt="Emporium logo"
+            width={40}
+            height={40}
+            className={styles.logoImg}
+          />
           Emporium
         </Link>
 

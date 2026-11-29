@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { useContext, useEffect } from "react";
 import { AppContext } from "@/store/AppContext";
@@ -14,11 +15,10 @@ import { FaRegHeart } from "react-icons/fa";
 
 export default function WishlistPage() {
   useEffect(() => {
-  document.title = "Wishlist | Emporium";
-}, []);
+    document.title = "Wishlist | Emporium";
+  }, []);
 
-  const { isUserError, userToken, setUserToken } =
-    useContext(AppContext);
+  const { isUserError, userToken, setUserToken } = useContext(AppContext);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["wishlist", userToken],
@@ -64,7 +64,9 @@ export default function WishlistPage() {
 
         {!data || data.length == 0 ? (
           <div className={styles.emptyCart}>
-            <div className={styles.emptyIcon}><FaRegHeart /></div>
+            <div className={styles.emptyIcon}>
+              <FaRegHeart />
+            </div>
             <h2>Your wishlist is empty</h2>
             <p>Looks like you haven't added anything to your wishlist yet.</p>
             <Link href="/shop" className="btnPrimary">
@@ -88,7 +90,13 @@ export default function WishlistPage() {
                   href={`/product/${item._id}`}
                   className={`media mediaZoom ${styles.cardMedia}`}
                 >
-                  <img src={item.image} alt={item.name} />
+                  {/* fill requires a positioned parent (.cardMedia) with a defined aspect ratio */}
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 860px) 50vw, 25vw"
+                  />
                 </Link>
                 <h3>{item.name}</h3>
                 <div className={styles.metaRow}>

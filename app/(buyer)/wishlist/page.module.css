@@ -12,7 +12,9 @@
   gap: 8px;
 }
 
+/* Relative positioning anchors the next/image fill layer inside the 3:4 frame */
 .cardMedia {
+  position: relative;
   aspect-ratio: 3 / 4;
   margin-bottom: 6px;
   display: block;
@@ -96,7 +98,7 @@
   margin-bottom: 24px;
 }
 
-/* keep the remove button visible on touch devices, where there is no hover */
+/* Keep the remove button visible on touch devices where hover is unavailable */
 @media (hover: none) {
   .remove {
     opacity: 1;

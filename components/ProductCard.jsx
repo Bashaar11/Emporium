@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./ProductCard.module.css";
 
 export default function ProductCard({ product, addToCart, addToWishlist }) {
-  
   return (
     <div className={styles.card}>
       <div className={styles.imageContainer}>
-        <img
+        <Image
           src={product.image}
           alt={product.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className={styles.image}
-          loading="lazy"
         />
         {product.totalStock <= 0 && <span className={styles.badge}>Sold Out</span>}
 

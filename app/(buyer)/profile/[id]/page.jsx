@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import {
   changeRole,
@@ -22,11 +23,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import ConfirmPopup from "@/components/ConfirmPopup";
 import { changeOrderStatus } from "@/app/(admin)/admin/orders/orders.actions";
 import { getOrderHistory } from "../../orders/orders.actions";
-
-// Change this to ['buyer'], ['seller'] or both — the page reshapes itself.
-// const roles = ["buyer"];
-// const roles = ['seller'];
-// const roles = ['buyer','seller'];
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -180,10 +176,9 @@ export default function ProfilePage() {
     month: "short",
     year: "numeric",
   });
-  console.log(userData);
+
   return (
     <>
-      {/* Modals */}
       <ConfirmPopup
         onClose={() => setIsModalOpen(false)}
         isOpen={isModalOpen}
@@ -223,9 +218,15 @@ export default function ProfilePage() {
       />
 
       <header className={styles.cover}>
+        {/* Positioned wrapper required for next/image fill */}
         <div className={`media ${styles.coverMedia}`}>
           {user.storeBanner && user.storeBanner != "" ? (
-            <img src={user.storeBanner} alt="Profile cover" />
+            <Image
+              src={user.storeBanner}
+              alt="Profile cover"
+              fill
+              sizes="100vw"
+            />
           ) : (
             <div className="blackPlaceholder"></div>
           )}
@@ -234,14 +235,17 @@ export default function ProfilePage() {
 
       <div className="container">
         <section className={styles.identity}>
+          {/* Positioned circular wrapper required for next/image fill */}
           <div className={`media ${styles.avatar}`}>
-            <img
+            <Image
               src={
                 user.profilePic && user.profilePic != ""
                   ? user.profilePic
                   : "/profile.png"
               }
-              alt={user.name}
+              alt={user.name || `${user.firstName || ""} ${user.lastName || ""}`.trim() || "User avatar"}
+              fill
+              sizes="112px"
             />
           </div>
 
@@ -286,32 +290,12 @@ export default function ProfilePage() {
             </button>
             <div
               onClick={() => setIsEditModalOpen(true)}
-              href="#"
               className="btnPrimary btnSm"
             >
               Edit account
             </div>
           </div>
         </section>
-
-        {/* <div className={styles.statStrip}>
-          {stats.map((s) => (
-            <div className={styles.stat} key={s.label}>
-              <span className={styles.statValue}>{s.value}</span>
-              <span className={styles.statLabel}>{s.label}</span>
-            </div>
-          ))}
-        </div> */}
-
-        {/* <nav className={styles.tabs}>
-          <span className={styles.tabActive}>Overview</span>
-          {isBuyer && <Link href="/orders">Purchases</Link>}
-          {isSeller && <Link href="#">Listings</Link>}
-          {isSeller && <Link href="#">Sales</Link>}
-          <Link href="#">Reviews</Link>
-          {isBuyer && <Link href="/wishlist">Wishlist</Link>}
-          <Link href="#">Settings</Link>
-        </nav> */}
 
         <div className={styles.layout}>
           <main className={styles.mainCol}>
@@ -339,7 +323,12 @@ export default function ProfilePage() {
                       className={styles.listing}
                     >
                       <div className={`media mediaZoom ${styles.listingImg}`}>
-                        <img src={l.image} alt={l.name} />
+                        <Image
+                          src={l.image}
+                          alt={l.name}
+                          fill
+                          sizes="(max-width: 680px) 50vw, 25vw"
+                        />
                         {l.status === "Sold" && (
                           <span className={styles.soldTag}>Sold</span>
                         )}
@@ -368,7 +357,12 @@ export default function ProfilePage() {
                   {filteredOrders?.map((o, i) => (
                     <li className={styles.row} key={i}>
                       <div className={`media ${styles.rowMedia}`}>
-                        <img src={o.productImage} alt={o.productName} />
+                        <Image
+                          src={o.productImage}
+                          alt={o.productName}
+                          fill
+                          sizes="46px"
+                        />
                       </div>
                       <div className={styles.rowInfo}>
                         <span className={styles.rowTitle}>{o.productName}</span>
@@ -382,7 +376,7 @@ export default function ProfilePage() {
                         {o.status}
                       </span>
                       <button
-                        onClick={(e) =>
+                        onClick={() =>
                           handleConfirmationModal(
                             o._id,
                             "Processing",
@@ -414,7 +408,12 @@ export default function ProfilePage() {
                   {filteredOrderHistory?.map((o, i) => (
                     <li className={styles.row} key={i}>
                       <div className={`media ${styles.rowMedia}`}>
-                        <img src={o.image} alt={o.name} />
+                        <Image
+                          src={o.image}
+                          alt={o.name}
+                          fill
+                          sizes="46px"
+                        />
                       </div>
                       <div className={styles.rowInfo}>
                         <span className={styles.rowTitle}>{o.name}</span>
@@ -450,7 +449,6 @@ export default function ProfilePage() {
                 </p>
                 <button
                   onClick={() => {
-                    // handleChangeRole();
                     setIsSellerModalOpen(true);
                   }}
                   className="btnPrimary"
@@ -469,48 +467,12 @@ export default function ProfilePage() {
               </section>
             )}
 
-            {/* <section className={styles.card}>
-              <h3>Verification</h3>
-              <ul className={styles.verifyList}>
-                <li>
-                  <span className={styles.check}>✓</span> Email verified
-                </li>
-                <li>
-                  <span className={styles.check}>✓</span> Phone verified
-                </li>
-                {isSeller && (
-                  <li>
-                    <span className={styles.check}>✓</span> Payout method added
-                  </li>
-                )}
-                <li className={styles.pending}>
-                  <span className={styles.dash}>–</span> ID not verified
-                </li>
-              </ul>
-            </section> */}
-
-            {/* {isSeller && (
-              <section className={styles.card}>
-                <h3>Seller performance</h3>
-                <ul className={styles.metricList}>
-                  {sellerMetrics.map((m) => (
-                    <li key={m.label}>
-                      <span>{m.label}</span>
-                      <strong>{m.value}</strong>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )} */}
-
             <section className={styles.card}>
               <h3>Quick links</h3>
               <div className={styles.quickLinks}>
                 {isSeller && <Link href="/admin/dashboard">Dashboard</Link>}
                 {isBuyer && <Link href="/orders">Order history</Link>}
                 {isBuyer && <Link href="/wishlist">Wishlist</Link>}
-                {/* {isSeller && <Link href="#">Payouts</Link>}
-                {isSeller && <Link href="#">Shipping settings</Link>} */}
                 <Link href="/addresses">Addresses</Link>
                 <div
                   className={styles.changePasswordButton}

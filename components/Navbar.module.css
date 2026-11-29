@@ -53,24 +53,6 @@
   color: var(--ink-soft);
 }
 
-.searchBox {
-  flex: 1;
-  min-width: 0;
-  max-width: 320px;
-  box-sizing: border-box;
-}
-
-.searchBox input {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--stone);
-  background: var(--paper-alt);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  font-size: 13px;
-  box-sizing: border-box;
-}
-
 .icons {
   display: flex;
   align-items: center;
@@ -100,7 +82,7 @@
   justify-content: center;
 }
 
-/* Tablet: keep Logo + Nav + Icons on one row, move Search below */
+/* Tablet: keep Logo + Nav + Icons aligned cleanly */
 @media (max-width: 900px) {
   .bar {
     padding: 12px 24px;
@@ -111,12 +93,6 @@
   .nav {
     gap: 16px;
     font-size: 13px;
-  }
-
-  .searchBox {
-    order: 3;
-    flex: 1 1 100%;
-    max-width: 100%;
   }
 }
 

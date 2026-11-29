@@ -151,20 +151,23 @@
   font-size: 25px;
 }
 
+/* Positioned frame required for next/image fill */
 .imagePreview {
   position: relative;
   width: 100%;
+  aspect-ratio: 4 / 5;
 }
 
-.imagePreview img {
-  width: 100%;
+.previewImg {
   border-radius: var(--radius);
+  object-fit: cover;
 }
 
 .deletePicIcon {
   position: absolute;
   top: -8px;
   right: -8px;
+  z-index: 2;
   width: 28px;
   height: 28px;
   display: flex;
@@ -217,7 +220,7 @@
 }
 
 @media (max-width: 768px) {
-  .topbar h1{
+  .topbar h1 {
     font-size: 23px;
   }
   .main {

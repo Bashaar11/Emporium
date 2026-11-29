@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './AdminSidebar.module.css';
 
 const links = [
@@ -17,8 +18,15 @@ export default function AdminSidebar({ active }) {
   return (
     <aside className={styles.sidebar}>
       <Link href="/" className={styles.logo}>
-      <img className={styles.logoImg} src="/favicon.png" alt="" />
-      Emporium</Link>
+        <Image
+          src="/favicon.png"
+          alt="Emporium logo"
+          width={40}
+          height={40}
+          className={styles.logoImg}
+        />
+        Emporium
+      </Link>
       {/* <span className={styles.tag}>Admin</span> */}
 
       <nav className={styles.nav}>

@@ -1,5 +1,4 @@
 .pageContainer {
-  /* margin-top: 40px; */
   margin-bottom: 88px;
   max-width: 100%;
   overflow-x: hidden;
@@ -43,21 +42,9 @@
   flex-wrap: wrap;
 }
 
-.orderId {
-  font-weight: 600;
-  color: var(--ink, #111);
-  font-size: 15px;
-}
-
 .orderDate {
   font-size: 13px;
   color: var(--ink-soft, #666);
-}
-
-.orderTotal {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink, #111);
 }
 
 .itemsList {
@@ -79,7 +66,9 @@
   border-bottom: none;
 }
 
+/* Positioned frame for next/image fill */
 .itemImageWrapper {
+  position: relative;
   width: 56px;
   height: 68px;
   border-radius: 6px;
@@ -180,12 +169,11 @@
   color: var(--ink-soft);
 }
 
-.city{
+.city {
   text-transform: capitalize;
 }
 
-/* filter tabs */
-
+/* Order status filter tabs */
 .filterTabs {
   display: flex;
   gap: 28px;
@@ -240,7 +228,6 @@
 }
 
 .reviewBtn {
-  background: none;
   border: 1px solid var(--stone-dark, #ccc);
   border-radius: var(--radius, 6px);
   padding: 6px 12px;
@@ -308,7 +295,7 @@
 
 .star {
   font-size: 22px;
-  color:#b98a4a;
+  color: #b98a4a;
   cursor: pointer;
 }
 

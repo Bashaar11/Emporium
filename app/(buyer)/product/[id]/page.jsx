@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { getProductById, increasePopularity } from "./productDetails.actions";
 import { useQuery } from "@tanstack/react-query";
@@ -27,10 +28,9 @@ export default function ProductDetails() {
     gcTime: Infinity,
   });
 
-  
   const { seller, product } = data || {};
   const stockVariants = product?.stock || [];
-  
+
   useEffect(() => {
     document.title = `${product?.name || "Product Details"} | Emporium`;
   }, [product?.name]);
@@ -159,16 +159,18 @@ export default function ProductDetails() {
       ).toFixed(1)
     : 0;
 
-  console.log(product);
   return (
     <div className={styles.wrapper}>
       <div className={styles.heroGrid}>
         {/* Main Product Image */}
         <div className={styles.gallery}>
           <div className={styles.imageContainer}>
-            <img
+            <Image
               src={product.image}
               alt={product.name}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 50vw"
               className={styles.image}
             />
             {product.totalStock <= 0 && (
@@ -191,11 +193,13 @@ export default function ProductDetails() {
               {/* Seller Details */}
               {seller && (
                 <div className={styles.sellerBadge}>
-                  <img
+                  <Image
                     src={
                       seller.profilePic ? seller.profilePic : "/placeholder.jpg"
                     }
                     alt={seller.firstName || "Seller"}
+                    width={20}
+                    height={20}
                     className={styles.sellerAvatar}
                   />
                   <span className={styles.sellerName}>
@@ -420,9 +424,11 @@ export default function ProductDetails() {
               <div key={rev._id || index} className={styles.reviewCard}>
                 <div className={styles.reviewHeader}>
                   <div className={styles.reviewerInfo}>
-                    <img
+                    <Image
                       src={rev.userProfilePic || "/profile.png"}
                       alt={rev.userName || "Reviewer"}
+                      width={28}
+                      height={28}
                       className={styles.reviewerAvatar}
                     />
                     <span className={styles.reviewerName}>

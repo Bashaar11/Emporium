@@ -4,6 +4,7 @@ import SellerOnly from "@/components/SellerOnly";
 import { AppContext } from "@/store/AppContext";
 import { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AdminSidebar from "@/components/AdminSidebar";
 import styles from "./page.module.css";
 import Loader from "@/components/Loader";
@@ -11,12 +12,12 @@ import { useQuery } from "@tanstack/react-query";
 import { getDrafts, uploadProductFromDrafts } from "./drafts.actions";
 import { deleteDraft } from "./drafts.actions";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation";
 
 export default function AdminDraftsPage() {
   useEffect(() => {
-  document.title = "Drafts | Emporium Seller";
-}, []);
+    document.title = "Drafts | Emporium Seller";
+  }, []);
 
   const {
     userData,
@@ -47,7 +48,7 @@ export default function AdminDraftsPage() {
   });
 
   const [filteredData, setFilteredData] = useState(data);
-  
+
   useEffect(() => {
     if (activeTab == "all") {
       setFilteredData(data);
@@ -239,10 +240,13 @@ export default function AdminDraftsPage() {
         <div className={styles.list}>
           {filteredData?.map((d, i) => (
             <div className={styles.row} key={i}>
+              {/* Positioned 4:5 thumbnail container required for next/image fill */}
               <div className={`media ${styles.thumb}`}>
-                <img
+                <Image
                   src={d.image != "" ? d.image : "/placeholder.jpg"}
-                  alt={d.name}
+                  alt={d.name || "Draft product"}
+                  fill
+                  sizes="64px"
                 />
               </div>
 

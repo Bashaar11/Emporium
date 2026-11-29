@@ -3,38 +3,6 @@
   background: var(--paper);
 }
 
-.topbar {
-  border-bottom: 1px solid var(--stone);
-  padding: 24px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-family: var(--font-display);
-  font-size: 20px;
-}
-
-.steps {
-  display: flex;
-  gap: 24px;
-  font-size: 13px;
-}
-
-.step, .stepDone, .stepActive {
-  color: var(--stone-dark);
-}
-
-.stepDone {
-  color: var(--moss-dark);
-}
-
-.stepActive {
-  color: var(--ink);
-  font-weight: 500;
-}
-
 .layout {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -50,19 +18,6 @@
 .section h2 {
   font-size: 20px;
   margin-bottom: 20px;
-}
-
-.payOptions {
-  display: flex;
-  gap: 24px;
-  margin-bottom: 20px;
-}
-
-.payOption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
 }
 
 .summary {
@@ -119,7 +74,9 @@
   margin: 12px 0 24px;
 }
 
+/* Positioned frame for next/image fill */
 .itemMedia {
+  position: relative;
   width: 56px;
   height: 68px;
   border-radius: var(--radius, 6px);
@@ -143,11 +100,6 @@
   background-color: var(--paper-alt);
   border-radius: var(--radius);
   border: 1px solid var(--stone);
-}
-
-.emptyIcon {
-  font-size: 48px;
-  margin-bottom: 16px;
 }
 
 .emptyCart h2 {
@@ -212,11 +164,11 @@
   border-top: 1px dashed var(--stone, #e0e0e0);
 }
 
-.inputStar{
+.inputStar {
   color: red;
 }
 
-.addressCross{
+.addressCross {
   position: absolute;
   display: flex;
   justify-content: center;
@@ -227,16 +179,12 @@
   transition: all .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.addressCross:hover{
+.addressCross:hover {
   transform: scale(1.3);
 }
 
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;
-  }
-  .topbar {
-    flex-direction: column;
-    gap: 16px;
   }
 }

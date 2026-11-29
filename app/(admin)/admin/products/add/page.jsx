@@ -2,6 +2,7 @@
 import SignInRequired from "@/components/SigninRequired";
 import SellerOnly from "@/components/SellerOnly";
 import { AppContext } from "@/store/AppContext";
+import Image from "next/image";
 import styles from "./page.module.css";
 import { useContext, useRef, useState, useEffect } from "react";
 import AdminSidebar from "@/components/AdminSidebar";
@@ -24,8 +25,8 @@ const availableSizes = ["XS", "S", "M", "L", "XL"];
 
 export default function AdminAddProductPage() {
   useEffect(() => {
-  document.title = "Add Product | Emporium Seller";
-}, []);
+    document.title = "Add Product | Emporium Seller";
+  }, []);
 
   const {
     userData,
@@ -48,6 +49,12 @@ export default function AdminAddProductPage() {
   const [totalColors, setTotalColors] = useState(defaultColors);
 
   const previewUrl = productFile ? URL.createObjectURL(productFile) : null;
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const handleToggleColor = (colorObj) => {
     setVariants((prev) => {
@@ -383,7 +390,15 @@ export default function AdminAddProductPage() {
                 <h3>Product images</h3>
                 {previewUrl ? (
                   <div className={styles.imagePreview}>
-                    <img src={previewUrl} alt="Preview" />
+                    {/* Positioned 4:5 container with unoptimized blob URL */}
+                    <Image
+                      src={previewUrl}
+                      alt="Preview"
+                      fill
+                      unoptimized
+                      sizes="300px"
+                      className={styles.previewImg}
+                    />
                     <span
                       onClick={() => setProductFile(null)}
                       className={styles.deletePicIcon}
