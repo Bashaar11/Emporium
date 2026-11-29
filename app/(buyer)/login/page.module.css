@@ -1,0 +1,121 @@
+.wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.image .imgPlaceholder {
+  height: 100vh;
+}
+
+.formSide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.formBox {
+  width: 100%;
+  max-width: 380px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  display: inline-block;
+  margin-bottom: 48px;
+}
+
+.formBox h1 {
+  font-size: 30px;
+}
+
+.sub {
+  color: var(--ink-soft);
+  margin: 10px 0 32px;
+  font-size: 14px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.link {
+  color: var(--moss-dark);
+  font-weight: 500;
+}
+
+.divider {
+  text-align: center;
+  margin: 28px 0;
+  position: relative;
+  font-size: 13px;
+  color: var(--stone-dark);
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--stone);
+  z-index: 0;
+}
+
+.divider span {
+  background: var(--paper);
+  position: relative;
+  padding: 0 12px;
+  z-index: 1;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.footNote {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.inputStar{
+  color: red;
+}
+
+.inputWrapper{
+  position: relative;
+}
+
+.inputEye{
+  position: absolute;
+  right: 15px;
+  align-self: center;
+  font-size: large;
+  opacity: .5;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  .image {
+    display: none;
+  }
+}

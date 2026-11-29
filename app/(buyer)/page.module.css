@@ -1,0 +1,209 @@
+.page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.hero {
+  max-width: var(--container);
+  min-height: calc(100svh - var(--nav-height, 68px));
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 48px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.kicker {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.heroText {
+  min-width: 0;
+}
+
+.heroText h1 {
+  font-size: clamp(30px, 3.8vw, 44px);
+  line-height: 1.12;
+  max-width: 14ch;
+  margin: 0;
+}
+
+.sub {
+  margin: 18px 0 26px;
+  color: var(--ink-soft);
+  max-width: 40ch;
+}
+
+.heroImage {
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-height: calc(100svh - var(--nav-height, 68px) - 56px);
+}
+
+.heroImage img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100svh - var(--nav-height, 68px) - 56px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 52px 32px;
+  box-sizing: border-box;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.sectionHead h2 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  margin: 0;
+}
+
+.sectionHead a {
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.sectionHead a:hover {
+  color: var(--ink);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.productCard {
+  min-width: 0;
+}
+
+.productImg {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.productImg img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+}
+
+.productCard h3 {
+  font-size: 15px;
+  font-weight: 400;
+  font-family: var(--font-body);
+  margin: 0 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pillarCard {
+  min-width: 0;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+}
+
+.pillarCard h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.pillarCard p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.empty {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.skeleton {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  background: var(--paper-alt);
+  border: 1px solid var(--stone);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .heroImage,
+  .heroImage img {
+    max-height: 52svh;
+    aspect-ratio: 4 / 3;
+  }
+
+  .section {
+    padding: 36px 20px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .heroText h1 {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,258 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--paper-alt);
+}
+
+.main {
+  flex: 1;
+  padding: 40px 48px;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.backLink {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--ink);
+}
+
+.pageTitle h1 {
+  font-size: 26px;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+
+.subtext {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 0 24px 0;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.card h3 {
+  font-size: 16px;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--stone);
+  padding-bottom: 10px;
+}
+
+.overviewRow {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.productImg {
+  width: 100px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--stone);
+  background: var(--paper-alt);
+}
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  margin: 0 0 2px 0;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+}
+
+.descSection {
+  border-top: 1px solid var(--stone);
+  padding-top: 16px;
+}
+
+.descText {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.variantsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.variantGroup {
+  background: var(--paper-alt);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+
+.colorHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.colorDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.sizePills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sizePill {
+  background: var(--paper);
+  border: 1px solid var(--stone-dark);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.reviewsCard {
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-top: 24px;
+}
+
+.reviewsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--stone);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.reviewsHeader h3 {
+  font-size: 16px;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+
+.reviewCount {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--paper-alt);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--stone);
+}
+
+.noReviews {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  font-style: italic;
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewItem {
+  background: var(--paper-alt);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.reviewTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.reviewerName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ratingBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sand-dark, #b98a4a);
+}
+
+.reviewText {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .main {
+    padding: 24px 20px;
+  }
+
+  .contentGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .main {
+    width: 100%;
+    padding: 20px 16px;
+  }
+}

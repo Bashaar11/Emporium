@@ -1,0 +1,400 @@
+/* cover + identity */
+.cover {
+  border-bottom: 1px solid var(--stone);
+}
+
+.coverMedia {
+  height: 220px;
+  border-radius: 0;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: flex-start;
+  padding-top: 20px;
+  /* no negative margin here anymore — only the avatar overlaps the cover,
+     via its own relative offset below, so siblings never get pulled into it */
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 4px solid var(--paper);
+  flex-shrink: 0;
+  position: relative;
+  top: -56px; /* pulls the avatar up over the cover without moving its siblings */
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nameRow h1 {
+  font-size: 30px;
+}
+
+.roleBadges {
+  display: flex;
+  gap: 8px;
+}
+
+.handle {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.metaLine {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.sellerLine {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+.stars {
+  color: var(--sand);
+}
+
+.identityActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* stat strip */
+
+.statStrip {
+  display: flex;
+  gap: 48px;
+  padding: 22px 0;
+  border-top: 1px solid var(--stone);
+  border-bottom: 1px solid var(--stone);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* tabs */
+
+.tabs {
+  display: flex;
+  gap: 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--stone);
+  font-size: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tabs a {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.tabs a:hover {
+  color: var(--ink);
+}
+
+.tabActive {
+  font-weight: 500;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tabActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -21px;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  padding: 32px 0 88px;
+  align-items: start;
+}
+
+.card {
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 19px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.cardLink {
+  font-size: 13px;
+  color: var(--moss-dark);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* seller listings */
+
+.listingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.listingImg {
+  position: relative;
+  margin-bottom: 10px;
+  aspect-ratio: 3 / 4;
+}
+
+.soldTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+}
+
+.listing h4 {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.listing:hover h4 {
+  color: var(--moss-dark);
+}
+
+/* .listing span {
+  font-size: 13px;
+  color: var(--ink-soft);
+} */
+
+/* shared row lists (orders / sales) */
+
+.rowList {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stone);
+}
+
+.row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rowMedia {
+  width: 46px;
+  aspect-ratio: 5 / 6;
+  flex-shrink: 0;
+}
+
+.rowInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rowTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rowMeta {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* buyer-only upsell */
+
+.sellPrompt {
+  background: var(--paper-alt);
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+}
+
+.sellPrompt h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.sellPrompt p {
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0 auto 24px;
+}
+
+/* sidebar */
+
+.bio {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.verifyList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.verifyList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check {
+  color: var(--moss);
+  font-size: 13px;
+}
+
+.pending {
+  color: var(--ink-soft);
+}
+
+.dash {
+  color: var(--stone-dark);
+}
+
+.metricList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.metricList li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.metricList span {
+  color: var(--ink-soft);
+}
+
+.metricList strong {
+  font-weight: 500;
+}
+
+.quickLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.quickLinks a {
+  color: var(--ink-soft);
+}
+
+.quickLinks a:hover {
+  color: var(--ink);
+}
+
+.logout {
+  cursor: pointer;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--stone);
+  color: var(--error) !important;
+}
+
+.changePasswordButton{
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+/* responsive */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .coverMedia {
+    height: 150px;
+  }
+  .identity {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: 16px;
+    /* no negative margin here either — same fix as desktop */
+  }
+  .avatar {
+    width: 88px;
+    height: 88px;
+    top: -44px; /* half the smaller avatar's height, same ratio as desktop */
+  }
+  .statStrip {
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .listingGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}

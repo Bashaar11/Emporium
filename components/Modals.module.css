@@ -1,0 +1,240 @@
+.storeOptionsWrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.changePasswordButton {
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal {
+  background-color: #fcfbf8;
+  border: 1px solid var(--stone-dark);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: scaleUp 0.15s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.title {
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0 0 15px 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.field label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #444;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--paper);
+  border: 1px solid var(--stone-dark);
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.errorBanner {
+  background-color: #fdf2f2;
+  border: 1px solid #f8b4b4;
+  color: #9b1c1c;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.inputEye {
+  position: absolute;
+  right: 15px;
+  align-self: center;
+  font-size: large;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+/* Seller options in edit modal */
+.sellerType {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.radioCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--stone-dark);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.radioCard:hover {
+  border-color: var(--ink);
+}
+
+.radioCard:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--paper-alt);
+}
+
+.radioCard input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--stone-dark);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.radioCard input:checked {
+  border-color: var(--ink);
+}
+
+.radioCard input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.radioCard span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.radioCard strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+.radioCard em {
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 520px) {
+  .modal {
+    padding: 20px;
+  }
+  .row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .actions {
+    flex-direction: column-reverse;
+  }
+  .actions button {
+    width: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

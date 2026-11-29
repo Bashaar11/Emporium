@@ -1,0 +1,505 @@
+.wrapper {
+  max-width: var(--container);
+  margin: 0 auto;
+      padding: 32px 0 80px;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+/* Fits above-the-fold content exactly into viewport height under global header */
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  /* Adjust calculation if navbar height differs from 80px */
+  min-height: calc(100vh - 80px);
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.gallery {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dynamic height sizing prevents image from overflowing screen */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  max-height: min(520px, calc(100vh - 120px));
+  aspect-ratio: 4 / 5;
+  background: var(--stone);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.imageContainer:hover .image {
+  transform: scale(1.04);
+}
+
+.soldOutBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius);
+}
+
+.detailsColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.activeBreadcrumb {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.topMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.category {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--stone-dark);
+  font-weight: 600;
+}
+
+/* Seller Badge & Avatar */
+.sellerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  background-color: var(--paper-alt);
+  padding: 2px 8px 2px 3px;
+  border-radius: 16px;
+}
+
+.sellerAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.sellerName {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 400;
+  margin: 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.stars {
+  color: var(--sand);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.ratingText,
+.noRatingText {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.stockStatus {
+  font-size: 12px;
+  color: var(--moss-dark);
+}
+
+.description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 48ch;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--stone);
+  margin: 12px 0;
+}
+
+.selectorGroup {
+  margin-bottom: 12px;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+.label strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.colorGrid {
+  display: flex;
+  gap: 8px;
+}
+
+.colorSwatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--stone-dark);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.1);
+}
+
+.activeSwatch {
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.sizeGrid {
+  display: flex;
+  gap: 6px;
+}
+
+.sizeBtn {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--stone-dark);
+  background: var(--paper);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sizeBtn:hover {
+  border-color: var(--ink);
+}
+
+.activeSize {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* Action Area */
+.actionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.primaryActionRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.quantityPicker {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--stone-dark);
+  border-radius: var(--radius);
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.quantityPicker button {
+  width: 30px;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 15px;
+  transition: color 0.18s ease;
+}
+
+.quantityPicker button:hover {
+  color: var(--ink);
+}
+
+.quantityPicker span {
+  width: 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.addToCartBtn {
+  flex: 1;
+  height: 40px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.addToCartBtn:hover:not(:disabled) {
+  background: var(--moss-dark);
+}
+
+.addToCartBtn:disabled {
+  background: var(--stone-dark);
+  cursor: not-allowed;
+}
+
+.wishlistBtn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--stone-dark);
+  background: var(--paper);
+  border-radius: var(--radius);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wishlistBtn:hover {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.buyNowBtn {
+  width: 100%;
+  height: 40px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buyNowBtn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.buyNowBtn:disabled {
+  border-color: var(--stone-dark);
+  color: var(--stone-dark);
+  cursor: not-allowed;
+}
+
+/* Reviews Section (Scrolls naturally below the fold) */
+.reviewsSection {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--stone);
+}
+
+.reviewsTitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.emptyReviews {
+  padding: 32px 20px;
+  background: var(--paper-alt);
+  border: 1px dashed var(--stone-dark);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.noReviewsText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.subText {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewCard {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--stone);
+}
+
+.reviewsList .reviewCard:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reviewStars {
+  color: var(--sand);
+  font-size: 13px;
+}
+
+.reviewText {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reviewerInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reviewerAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.reviewerName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #111);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviewStars {
+  font-size: 14px;
+  color: var(--sand-dark, #b98a4a);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.stockHint {
+  font-size: 12px;
+  color: var(--stone-dark, #808080);
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 20px;
+  }
+
+  .imageContainer {
+    max-height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 0 16px;
+  }
+  
+  .title {
+    font-size: 22px;
+  }
+
+  .imageContainer {
+    max-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .colorSwatch {
+    transition: none;
+  }
+}
