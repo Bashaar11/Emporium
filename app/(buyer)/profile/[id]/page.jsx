@@ -32,7 +32,8 @@ export default function ProfilePage() {
   const router = useRouter();
 
   const { id } = useParams();
-  const { setUserToken, userData, userToken, isUserLoading } = useContext(AppContext);
+  const { setUserToken, userData, userToken, isUserLoading } =
+    useContext(AppContext);
 
   const getUser = async () => {
     const clientSideUser = await getUserById(id);
@@ -244,9 +245,8 @@ export default function ProfilePage() {
           <div className={styles.identityMain}>
             <div className={styles.nameRow}>
               <h1>
-                {isSeller
-                  ? `${user.firstName || "----"} ${user.lastName || "----"}`
-                  : user.storeName}
+                {user.firstName || "---"} {user.lastName || "---"}
+                {isSeller && user.storeName}
               </h1>
               <div className={styles.roleBadges}>
                 {isBuyer && <span className="badge badgeNeutral">Buyer</span>}
