@@ -9,17 +9,15 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 import { AppContext } from "@/store/AppContext";
 
-
 export default function LoginPage() {
   useEffect(() => {
-  document.title = "Sign In | Emporium";
-}, []);
-
+    document.title = "Sign In | Emporium";
+  }, []);
 
   const [isDisabled, setIsDisabled] = useState();
   const [isVisible, setIsVisible] = useState(false);
 
-  const {userData} = useContext(AppContext)
+  const { userData } = useContext(AppContext);
 
   const router = useRouter();
 
@@ -40,12 +38,13 @@ export default function LoginPage() {
     }
   };
 
-  if (userData) router.push("/")
+  if (userData) router.push("/");
 
   return (
     <div className={styles.wrap}>
       <div className={styles.image}>
-        <div className="imgPlaceholder">Lookbook Image</div>
+        {/* <div className="imgPlaceholder">Lookbook Image</div> */}
+        <img className={styles.lookbookImage} src="/login.jpg" alt="Lookbook Image" />
       </div>
 
       <div className={styles.formSide}>

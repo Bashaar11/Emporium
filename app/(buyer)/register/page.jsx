@@ -43,7 +43,8 @@ export default function RegisterPage() {
   return (
     <div className={styles.wrap}>
       <div className={styles.image}>
-        <div className="imgPlaceholder">Lookbook Image</div>
+        {/* <div className="imgPlaceholder">Lookbook Image</div> */}
+        <img className={styles.lookbookImage} src="/signup.jpg" alt="Lookbook Image" />
       </div>
 
       <div className={styles.formSide}>

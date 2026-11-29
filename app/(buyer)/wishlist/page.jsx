@@ -17,7 +17,7 @@ export default function WishlistPage() {
   document.title = "Wishlist | Emporium";
 }, []);
 
-  const { isUserLoading, isUserError, userToken, setUserToken } =
+  const { isUserError, userToken, setUserToken } =
     useContext(AppContext);
 
   const { data, isLoading, isError } = useQuery({
@@ -51,7 +51,7 @@ export default function WishlistPage() {
     } catch (err) {}
   }
 
-  if (isLoading || isUserLoading) return <Loader />;
+  if (isLoading) return <Loader />;
   if (isUserError) return <SignInRequired />;
 
   return (
