@@ -8,28 +8,20 @@ import { AppContext } from "@/store/AppContext";
 export default function Navbar() {
   const { userData } = useContext(AppContext);
 
-  if (userData) return (
+  return (
     <header className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" className={styles.logo}>
-        <img className={styles.logoImg} src="/favicon.png" alt="logo" />
+          <img className={styles.logoImg} src="/favicon.png" alt="logo" />
           Emporium
         </Link>
 
         <nav className={styles.nav}>
           <Link href="/">Home</Link>
           <Link href="/shop">Shop</Link>
-          {/* <Link href="/categories">Categories</Link> */}
         </nav>
 
-        {/* <div className={styles.searchBox}>
-          <input type="text" placeholder="Search products" />
-        </div> */}
-
         <div className={styles.icons}>
-          {/* <Link href="/search" className={styles.iconLink} aria-label="Search">
-            <SearchIcon />
-          </Link> */}
           <Link
             href="/wishlist"
             className={styles.iconLink}
@@ -39,12 +31,12 @@ export default function Navbar() {
           </Link>
           <Link href="/cart" className={styles.iconLink} aria-label="Cart">
             <BagIcon />
-            {userData.cartLength != 0 && (
+            {Boolean(userData?.cartLength) && (
               <span className={styles.count}>{userData.cartLength}</span>
             )}
           </Link>
           <Link
-            href={userData ? `/profile/${userData._id}` : `/login`}
+            href={userData?._id ? `/profile/${userData._id}` : `/login`}
             className={styles.iconLink}
             aria-label="Account"
           >
@@ -56,21 +48,6 @@ export default function Navbar() {
   );
 }
 
-function SearchIcon() {
-  return (
-    <svg
-      width="19"
-      height="19"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <line x1="21" y1="21" x2="16.6" y2="16.6" />
-    </svg>
-  );
-}
 function HeartIcon() {
   return (
     <svg
