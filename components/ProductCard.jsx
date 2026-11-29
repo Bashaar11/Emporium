@@ -5,12 +5,17 @@ import Image from "next/image";
 import styles from "./ProductCard.module.css";
 
 export default function ProductCard({ product, addToCart, addToWishlist }) {
+  const imageSrc =
+    typeof product.image === "string" && product.image.trim() !== ""
+      ? product.image
+      : "/placeholder.jpg";
+
   return (
     <div className={styles.card}>
       <div className={styles.imageContainer}>
         <Image
-          src={product.image}
-          alt={product.name}
+          src={imageSrc}
+          alt={product.name || "Product image"}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className={styles.image}
