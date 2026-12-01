@@ -24,6 +24,20 @@ import ConfirmPopup from "@/components/ConfirmPopup";
 import { changeOrderStatus } from "@/app/(admin)/admin/orders/orders.actions";
 import { getOrderHistory } from "../../orders/orders.actions";
 
+function getSafeImageSrc(src, fallback = "/placeholder.jpg") {
+  if (typeof src !== "string") return fallback;
+  const trimmed = src.trim();
+  if (!trimmed) return fallback;
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://")
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+
 export default function ProfilePage() {
   const router = useRouter();
 
@@ -45,6 +59,12 @@ export default function ProfilePage() {
     queryKey: ["profile", id],
     queryFn: getUser,
   });
+
+  const [profileImgError, setProfileImgError] = useState(false);
+
+  useEffect(() => {
+    setProfileImgError(false);
+  }, [user?.profilePic]);
 
   useEffect(() => {
     document.title = `${userData?.role == "seller" ? userData?.storeName : `${userData?.firstName} ${userData?.lastName}` || "Profile Details"} | Emporium`;
@@ -78,11 +98,11 @@ export default function ProfilePage() {
     };
 
     setFilteredOrderHistory(
-      orderHistory
+      [...orderHistory]
         .sort((a, b) => getLatestTime(b) - getLatestTime(a))
         .slice(0, 3),
     );
-  }, [userData, orderHistory]);
+  }, [userData, orderHistory, isUserLoading, isOrderHistoryLoading]);
 
   async function handleChangePassword(formData) {
     setIsPasswordPending(true);
@@ -158,10 +178,17 @@ export default function ProfilePage() {
   };
 
   if (isLoading || isUserLoading || isOrderHistoryLoading) return <Loader />;
-  if (isError) return <NoUserFound />;
+  if (isError || !user) return <NoUserFound />;
 
   const isBuyer = user.role == "buyer" || user.role == "seller";
   const isSeller = user.role == "seller";
+
+  const displayName = isSeller
+    ? user.storeName
+    : `${user.firstName || ""} ${user.lastName || ""}`.trim() || "User";
+  const avatarInitial = displayName.charAt(0).toUpperCase() || "U";
+  const hasValidProfilePic =
+    typeof user.profilePic === "string" && user.profilePic.trim() !== "";
 
   const formattedJoinedDate = new Date(user.createdAt).toLocaleDateString(
     "en-US",
@@ -220,11 +247,12 @@ export default function ProfilePage() {
       <header className={styles.cover}>
         {/* Positioned wrapper required for next/image fill */}
         <div className={`media ${styles.coverMedia}`}>
-          {user.storeBanner && user.storeBanner != "" ? (
+          {user.storeBanner && user.storeBanner.trim() !== "" ? (
             <Image
-              src={user.storeBanner}
+              src={getSafeImageSrc(user.storeBanner, "/placeholder.jpg")}
               alt="Profile cover"
               fill
+              priority
               sizes="100vw"
             />
           ) : (
@@ -237,16 +265,31 @@ export default function ProfilePage() {
         <section className={styles.identity}>
           {/* Positioned circular wrapper required for next/image fill */}
           <div className={`media ${styles.avatar}`}>
-            <Image
-              src={
-                user.profilePic && user.profilePic != ""
-                  ? user.profilePic
-                  : "/profile.png"
-              }
-              alt={user.name || `${user.firstName || ""} ${user.lastName || ""}`.trim() || "User avatar"}
-              fill
-              sizes="112px"
-            />
+            {!profileImgError && hasValidProfilePic ? (
+              <Image
+                src={getSafeImageSrc(user.profilePic, "/placeholder.jpg")}
+                alt={displayName}
+                fill
+                sizes="112px"
+                onError={() => setProfileImgError(true)}
+              />
+            ) : (
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "var(--ink)",
+                  color: "var(--paper)",
+                  fontSize: "36px",
+                  fontWeight: 500,
+                }}
+              >
+                {avatarInitial}
+              </div>
+            )}
           </div>
 
           <div className={styles.identityMain}>
@@ -324,8 +367,8 @@ export default function ProfilePage() {
                     >
                       <div className={`media mediaZoom ${styles.listingImg}`}>
                         <Image
-                          src={l.image}
-                          alt={l.name}
+                          src={getSafeImageSrc(l.image, "/placeholder.jpg")}
+                          alt={l.name || "Product"}
                           fill
                           sizes="(max-width: 680px) 50vw, 25vw"
                         />
@@ -358,8 +401,8 @@ export default function ProfilePage() {
                     <li className={styles.row} key={i}>
                       <div className={`media ${styles.rowMedia}`}>
                         <Image
-                          src={o.productImage}
-                          alt={o.productName}
+                          src={getSafeImageSrc(o.productImage, "/placeholder.jpg")}
+                          alt={o.productName || "Product"}
                           fill
                           sizes="46px"
                         />
@@ -409,8 +452,8 @@ export default function ProfilePage() {
                     <li className={styles.row} key={i}>
                       <div className={`media ${styles.rowMedia}`}>
                         <Image
-                          src={o.image}
-                          alt={o.name}
+                          src={getSafeImageSrc(o.image, "/placeholder.jpg")}
+                          alt={o.name || "Product"}
                           fill
                           sizes="46px"
                         />

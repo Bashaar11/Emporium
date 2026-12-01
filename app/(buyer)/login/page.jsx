@@ -40,7 +40,11 @@ export default function LoginPage() {
   };
 
   // Redirect already-signed-in users away from the login screen
-  if (userData) router.push("/");
+  useEffect(() => {
+    if (userData) {
+      router.push("/");
+    }
+  }, [userData, router]);
 
   return (
     <div className={styles.wrap}>

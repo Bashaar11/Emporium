@@ -5,8 +5,6 @@
    Every page.module.css builds on top of this.
    ============================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap");
-
 :root {
   /* colors */
   --ink: #17150f;
@@ -21,8 +19,8 @@
   --error: #a23b2e;
 
   /* type */
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Inter", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), Helvetica, Arial, sans-serif;
 
   /* layout */
   --container: 1240px;

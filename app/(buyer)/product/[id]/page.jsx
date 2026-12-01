@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import styles from "./page.module.css";
 import { getProductById, increasePopularity } from "./productDetails.actions";
@@ -10,7 +10,20 @@ import { toast } from "sonner";
 import { addToWishlist, addToCart } from "../../shop/shop.actions";
 import { AppContext } from "@/store/AppContext";
 import { useContext, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+
+function getSafeImageSrc(src, fallback = "/placeholder.jpg") {
+  if (typeof src !== "string") return fallback;
+  const trimmed = src.trim();
+  if (!trimmed) return fallback;
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://")
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
 
 export default function ProductDetails() {
   const router = useRouter();
@@ -30,6 +43,12 @@ export default function ProductDetails() {
 
   const { seller, product } = data || {};
   const stockVariants = product?.stock || [];
+
+  const [sellerImgError, setSellerImgError] = useState(false);
+
+  useEffect(() => {
+    setSellerImgError(false);
+  }, [seller?.profilePic]);
 
   useEffect(() => {
     document.title = `${product?.name || "Product Details"} | Emporium`;
@@ -66,6 +85,14 @@ export default function ProductDetails() {
   }, [id]);
 
   if (isLoading) return <Loader />;
+  if (isError || !product) return null;
+
+  const mainImageSrc = getSafeImageSrc(product.image, "/placeholder.jpg");
+  const sellerAvatarSrc = getSafeImageSrc(seller?.profilePic, "/placeholder.jpg");
+  const sellerDisplayName =
+    `${seller?.firstName || ""} ${seller?.lastName || ""}`.trim() ||
+    "Verified Seller";
+  const sellerInitial = sellerDisplayName.charAt(0).toUpperCase() || "S";
 
   // Variant helper computations
   const currentVariant = stockVariants.find(
@@ -141,7 +168,7 @@ export default function ProductDetails() {
   const productForCheckout = {
     name: product.name,
     status: product.status,
-    seller: seller._id,
+    seller: seller?._id,
     product: product._id,
     image: product.image,
     size: selectedSize,
@@ -166,8 +193,8 @@ export default function ProductDetails() {
         <div className={styles.gallery}>
           <div className={styles.imageContainer}>
             <Image
-              src={product.image}
-              alt={product.name}
+              src={mainImageSrc}
+              alt={product.name || "Product image"}
               fill
               priority
               sizes="(max-width: 900px) 100vw, 50vw"
@@ -193,19 +220,21 @@ export default function ProductDetails() {
               {/* Seller Details */}
               {seller && (
                 <div className={styles.sellerBadge}>
-                  <Image
-                    src={
-                      seller.profilePic ? seller.profilePic : "/placeholder.jpg"
-                    }
-                    alt={seller.firstName || "Seller"}
-                    width={20}
-                    height={20}
-                    className={styles.sellerAvatar}
-                  />
-                  <span className={styles.sellerName}>
-                    {`${seller.firstName || ""} ${seller.lastName || ""}`.trim() ||
-                      "Verified Seller"}
-                  </span>
+                  {!sellerImgError && seller.profilePic ? (
+                    <Image
+                      src={sellerAvatarSrc}
+                      alt={seller.firstName || "Seller"}
+                      width={20}
+                      height={20}
+                      className={styles.sellerAvatar}
+                      onError={() => setSellerImgError(true)}
+                    />
+                  ) : (
+                    <span className={styles.sellerFallbackAvatar} aria-hidden="true">
+                      {sellerInitial}
+                    </span>
+                  )}
+                  <span className={styles.sellerName}>{sellerDisplayName}</span>
                 </div>
               )}
             </div>
@@ -425,7 +454,7 @@ export default function ProductDetails() {
                 <div className={styles.reviewHeader}>
                   <div className={styles.reviewerInfo}>
                     <Image
-                      src={rev.userProfilePic || "/profile.png"}
+                      src={getSafeImageSrc(rev.userProfilePic, "/placeholder.jpg")}
                       alt={rev.userName || "Reviewer"}
                       width={28}
                       height={28}
